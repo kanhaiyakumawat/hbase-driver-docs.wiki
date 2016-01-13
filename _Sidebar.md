@@ -3,3 +3,4 @@
 1. [Generate Files using protoc](https://github.com/kanhaiyakumawat/hbase-driver-docs/wiki/Generate-The-CPP-Files-From-proto-Files)
 1. [Building gRPC](https://github.com/kanhaiyakumawat/hbase-driver-docs/wiki/Building-the-gRPC)
 1. [Generate RPC Client classes](https://github.com/kanhaiyakumawat/hbase-driver-docs/wiki/Generate-Client-and-Server)
+1. [Write the RPC Client](https://github.com/kanhaiyakumawat/hbase-driver-docs/wiki/Write-RPC-Client)
