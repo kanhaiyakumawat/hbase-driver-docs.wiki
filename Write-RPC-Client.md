@@ -1,7 +1,7 @@
 # Overview
 So now we have RPC client/server files generated using the gRPC pluging. We have also generated the cpp/header files from using protoc. Its time to write a Makefile and write the client.
 # Write a Makefile
-```
+```bash
 CXX = g++
 CPPFLAGS += -I/usr/local/include -pthread
 CXXFLAGS += -std=c++11
@@ -143,4 +143,8 @@ int main(int argc, char** argv) {
 
   return 0;
 }
+```
+# Build the client
+```bash
+$ make
 ```
