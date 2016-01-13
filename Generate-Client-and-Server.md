@@ -1,4 +1,4 @@
-# Generating the Client and Server classes
+# Overview
 In our last step we built the gRPC and installed it in our system. Now, we are going to use this protoc-gen-grpc plugin to generate the RPC Client classes. it will generate the Server classes too, but those are of no use for us as we are working for client.
 
 # Generate the grpc classes using
