@@ -77,3 +77,70 @@ endif
 
 ```
 
+# Write a client 
+```cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+#include <grpc++/grpc++.h>
+
+#include "Client.grpc.pb.h"
+using namespace hbase;
+using namespace hbase::pb;
+using grpc::Channel;
+using grpc::ClientContext;
+using grpc::Status;
+using hbase::pb::GetRequest;
+using hbase::pb::GetResponse;
+using hbase::pb::ClientService;
+
+
+class RPCClient {
+ public:
+  RPCClient(std::shared_ptr<Channel> channel)
+      : stub_(ClientService::NewStub(channel)) {}
+
+  // Assambles the client's payload, sends it and presents the response back
+  // from the server.
+  std::string Get(const std::string& user) {
+    // Data we are sending to the server.
+    GetRequest request;
+
+    // Container for the data we expect from the server.
+    GetResponse reply;
+
+    // Context for the client. It could be used to convey extra information to
+    // the server and/or tweak certain RPC behaviors.
+    ClientContext context;
+    //RegionSpecifier *region_sp = new RegionSpecifier();
+    //->set
+    // The actual RPC.
+    Status status = stub_->Get(&context, request, &reply);
+
+    // Act upon its status.
+    if (status.ok()) {
+      return "success";
+    } else {
+      return "RPC failed";
+    }
+  }
+
+ private:
+  std::unique_ptr<ClientService::Stub> stub_;
+};
+
+int main(int argc, char** argv) {
+  // Instantiate the client. It requires a channel, out of which the actual RPCs
+  // are created. This channel models a connection to an endpoint (in this case,
+  // localhost at port 50051). We indicate that the channel isn't authenticated
+  // (use of InsecureChannelCredentials()).
+  RPCClient greeter(grpc::CreateChannel(
+      "localhost:16010", grpc::InsecureChannelCredentials()));
+  std::string user("world");
+  std::string reply = greeter.Get(user);
+  std::cout << "RPC received: " << reply << std::endl;
+
+  return 0;
+}
+```
